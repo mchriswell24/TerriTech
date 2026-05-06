@@ -9,45 +9,58 @@
 </head>
 <body>
     <div class="dashboard-container">
+        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="logo">TerriTech</div>
             <nav>
                 <ul>
                     <li><i class="fa-solid fa-house"></i> Home</li>
-                    <li class="active"><i class="fa-solid fa-user-group"></i> Users</li>
-               
+                    <li class="active"><i class="fa-solid fa-user"></i> Profile</li>
                     <li><i class="fa-solid fa-gear"></i> Settings</li>
                 </ul>
             </nav>
         </aside>
 
+        <!-- Main Content -->
         <main class="content">
-            <header>
-                <div class="header-spacer"></div>
+            <header class="main-header">
                 <div class="admin-top-profile">
-                    <i class="fa-regular fa-bell"></i>
-                    <div class="admin-info">
-                        <span class="admin-name">Agent Ryle</span>
-                        <span class="admin-email">ryle@territech.com</span>
+                    <!-- Notification Bell (Fixed Alignment) -->
+                    <div class="notif-bell">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="admin-pill">
+                        <img src="boy.png" alt="Admin">
+                        <div class="admin-info">
+                            <span class="admin-name">Agent Ryle</span>
+                            <span class="admin-email">territech@gmail.com</span>
+                        </div>
                     </div>
                 </div>
             </header>
 
             <section class="profile-layout">
+                <!-- Profile Left -->
                 <div class="profile-left">
                     <div class="user-card-main">
-                        <!-- FIXED: Removed absolute path and closed the tag properly -->
                         <img src="boy.png" alt="Profile Picture" class="avatar">
                         <h3>Ryle Ibanez</h3>
-                        <p class="email-sub">ryle@territech.com</p>
-                        <div class="user-id-box">
-                            <span>ID: user_2026_ryle</span>
-                            <button id="copyBtn"><i class="fa-regular fa-copy"></i></button>
+                        <p class="email-sub">territech@gmail.com</p>
+                        
+                        <!-- ADMIN ID PILL SECTION (NEW DESIGN) -->
+                        <div class="user-id-container">
+                            <div class="id-pill">
+                                <span class="label">User ID :</span>
+                                <span class="id-value">ryle0830</span>
+                            </div>
+                            <button class="copy-pill-btn">Copy</button>
                         </div>
                     </div>
                 </div>
 
+                <!-- Profile Right -->
                 <div class="profile-right">
+                    <!-- Personal Info Card -->
                     <div class="info-card">
                         <h4>Personal Information</h4>
                         <div class="input-grid">
@@ -68,12 +81,24 @@
                             </div>
                             <div class="input-group full-width">
                                 <label>Phone Number</label>
-                                <input type="text" value="+1 (555) 123-4567">
+                                <div class="phone-input-container">
+                                    <select class="country-code">
+                                        <option value="+63">🇵🇭 +63</option>
+                                        <option value="+1">🇺🇸 +1</option>
+                                        <option value="+44">🇬🇧 +44</option>
+                                        <option value="+91">🇮🇳 +91</option>
+                                        <option value="+61">🇦🇺 +61</option>
+                                        <option value="+81">🇯🇵 +81</option>
+                                        <option value="+65">🇸🇬 +65</option>
+                                    </select>
+                                    <input type="text" class="phone-number" value="(555) 123-4567">
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="info-card">
+                    <!-- Social Media Card (With Margin/Gap) -->
+                    <div class="info-card social-media-card">
                         <h4>Social Media Account</h4>
                         <div class="input-group full-width">
                             <label>Facebook</label>
@@ -89,7 +114,5 @@
             </section>
         </main>
     </div>
-
-    <script src="script.js"></script>
 </body>
 </html>

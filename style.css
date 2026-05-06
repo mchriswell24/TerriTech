@@ -599,131 +599,193 @@ h1 {
 }
 
 /* =========================================
-   ADMIN PROFILE PAGE STYLES (NEW)
+   1. CORE RESET & BASE
    ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-/* Main Container Layout */
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffaf5;
+}
+
 .dashboard-container {
     display: flex;
     min-height: 100vh;
-    background-color: #fffaf5; /* Cream background from homepage */
+    width: 100%;
 }
 
-/* Sidebar Styles */
+/* =========================================
+   2. SIDEBAR
+   ========================================= */
 .sidebar {
     width: 260px;
-    background-color: #31211b; /* Dark brown theme */
+    background-color: #31211b;
     color: #fff;
     padding: 30px 20px;
-    display: flex;
-    flex-direction: column;
+    flex-shrink: 0;
 }
 
 .sidebar .logo {
     font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: 40px;
-    color: #fff;
 }
 
-.sidebar nav ul {
-    list-style: none;
-    padding: 0;
-}
-
+.sidebar nav ul { list-style: none; }
 .sidebar nav li {
     padding: 12px 15px;
     margin-bottom: 8px;
-    border-radius: 10px;
+    border-radius: 12px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 12px;
     color: rgba(255, 255, 255, 0.7);
-    transition: 0.3s;
 }
-
 .sidebar nav li.active {
-    background-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.1);
     color: #fff;
 }
 
-/* Main Content Area */
+/* =========================================
+   3. HEADER & BELL ALIGNMENT
+   ========================================= */
 .content {
     flex: 1;
-    padding: 30px 40px;
+    padding: 30px 50px;
+    display: flex;
+    flex-direction: column;
 }
 
-.content header {
+.main-header {
     display: flex;
     justify-content: flex-end;
-    margin-bottom: 30px;
+    align-items: center; /* Hinihila nito yung bell pababa para pantay sa pill */
+    margin-bottom: 40px;
 }
 
 .admin-top-profile {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 20px;
 }
 
-.admin-info {
+.notif-bell {
+    font-size: 1.2rem;
+    color: #31211b;
+    cursor: pointer;
     display: flex;
-    flex-direction: column;
-    text-align: right;
+    align-items: center;
 }
 
-.admin-name { font-weight: 600; color: #31211b; }
-.admin-email { font-size: 0.8rem; color: #888; }
-
-/* Grid Layout for Profile */
-.profile-layout {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 30px;
-}
-
-/* Left Card (Avatar) */
-.user-card-main {
+.admin-pill {
+    display: flex;
+    align-items: center;
     background: #fff;
-    padding: 40px 20px;
-    border-radius: 24px;
-    text-align: center;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    padding: 6px 18px 6px 6px;
+    border-radius: 50px;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
-.user-card-main .avatar {
-    width: 120px;
-    height: 120px;
+.admin-pill img {
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    margin-bottom: 15px;
     object-fit: cover;
 }
 
-.user-id-box {
-    margin-top: 20px;
-    background: #f9f9f9;
-    padding: 10px;
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    font-size: 0.8rem;
+.admin-info .admin-name { font-size: 0.85rem; font-weight: 700; color: #31211b; }
+.admin-info .admin-email { font-size: 0.7rem; color: #888; display: block; }
+
+/* =========================================
+   4. LAYOUT & CARDS
+   ========================================= */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 30px;
+    width: 100%;
 }
 
-/* Right Cards (Inputs) */
-.info-card {
+.user-card-main, .info-card {
     background: #fff;
-    padding: 30px;
     border-radius: 24px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    padding: 35px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
 }
 
-.info-card h4 {
+.user-card-main {
+    text-align: center;
+}
+
+.avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
     margin-bottom: 20px;
-    color: #31211b;
 }
 
+/* Gap fix between Personal Info and Social Media */
+.social-media-card {
+    margin-top: 25px;
+}
+
+/* =========================================
+   5. ADMIN ID PILL DESIGN (NEW)
+   ========================================= */
+.user-id-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.id-pill {
+    background-color: #f0f0f0;
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.id-pill .label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #000;
+}
+
+.id-pill .id-value {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.copy-pill-btn {
+    background-color: #f0f0f0;
+    border: 1px solid #e0e0e0;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #000;
+}
+
+.copy-pill-btn:hover { background-color: #e5e5e5; }
+
+/* =========================================
+   6. FORMS & INPUTS
+   ========================================= */
 .input-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -732,45 +794,68 @@ h1 {
 
 .full-width { grid-column: span 2; }
 
-/* Profile Specific Input Overrides */
-.info-card .input-group label {
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
     font-weight: 600;
+    margin-bottom: 8px;
     color: #555;
-    margin-bottom: 5px;
 }
 
-.info-card input {
+input {
     width: 100%;
-    padding: 12px 15px;
+    padding: 14px 16px;
     background: #fffaf5;
     border: 1px solid #eee;
-    border-radius: 10px;
+    border-radius: 12px;
     outline: none;
 }
 
+.input-wrapper { position: relative; }
 .badge {
-    background: #e6f4ea;
-    color: #1e7e34;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    margin-left: 10px;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: #28a745;
+    font-weight: 700;
 }
 
-/* Buttons */
+.phone-input-container {
+    display: flex;
+    background: #fffaf5;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.country-code {
+    background: #f4f0ec;
+    border: none;
+    border-right: 1px solid #eee;
+    padding: 0 15px;
+    outline: none;
+}
+
+.phone-number { border: none !important; background: transparent !important; }
+
+/* =========================================
+   7. BUTTONS
+   ========================================= */
 .profile-actions {
     display: flex;
     gap: 15px;
-    margin-top: 20px;
+    margin-top: 15px;
 }
 
 .add-social-btn {
     padding: 12px 20px;
-    border: 1.5px solid #31211b;
-    background: transparent;
-    border-radius: 10px;
-    cursor: pointer;
+    border: 1px solid #31211b;
+    background: none;
+    border-radius: 12px;
     font-weight: 600;
+    cursor: pointer;
 }
 
 .save-profile-btn {
@@ -778,13 +863,7 @@ h1 {
     background: #31211b;
     color: #fff;
     border: none;
-    border-radius: 10px;
-    cursor: pointer;
+    border-radius: 12px;
     font-weight: 600;
-}
-
-/* Responsive Fix */
-@media (max-width: 900px) {
-    .profile-layout { grid-template-columns: 1fr; }
-    .sidebar { display: none; }
+    cursor: pointer;
 }
