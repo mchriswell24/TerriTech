@@ -1008,6 +1008,4 @@ if (profileIcon) {
 
     // Expose for filter button
     window.applyLocationFilter = applyLocationFilter;
-
-
 })();

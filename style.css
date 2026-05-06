@@ -1,3 +1,6 @@
+/* =========================================
+   CORE RESET & BASE (Merged)
+   ========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -5,14 +8,30 @@
     font-family: 'Poppins', sans-serif;
 }
 
+html {
+    width: 100%;
+    height: 100%;
+}
+
+/* Default Body (Login Layout) */
 body {
     background-color: #ffffff;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
 }
 
+/* Dashboard Body Override */
+.dashboard-body {
+    background-color: #fffaf5; 
+    display: block; /* Overrides the login flex centering */
+}
+
+/* =========================================
+   LOGIN PANEL & FORMS
+   ========================================= */
 .layout-wrapper {
     display: flex;
     flex-direction: column; 
@@ -73,6 +92,7 @@ h1 {
     margin-bottom: 8px;
 }
 
+/* FIXED: Icon spacing and overlap */
 .input-wrapper {
     position: relative;
     display: flex;
@@ -81,40 +101,63 @@ h1 {
 
 .input-wrapper i:not(.toggle-icon) {
     position: absolute;
-    left: 0;
+    left: 15px; /* Pushed away from the left edge */
     color: #333;
-    font-size: 1rem;
+    font-size: 1.1rem;
+    pointer-events: none; /* Lets you click the input through the icon */
+}
+
+.toggle-icon {
+    position: absolute;
+    right: 15px; /* Pushed away from the right edge */
+    cursor: pointer;
+    color: #aaa;
+    font-size: 1.1rem;
 }
 
 .input-wrapper input {
     width: 100%;
-    padding: 12px 0 12px 30px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-left: 45px !important; /* Stops text from hitting the left icon */
+    padding-right: 45px !important; /* Stops text from hitting the toggle icon */
     border: none;
     border-bottom: 1.5px solid #ddd;
     font-size: 1rem;
     outline: none;
     transition: border-color 0.3s;
     font-family: 'Poppins', sans-serif;
+    background: transparent;
 }
 
 .input-wrapper input:focus {
     border-bottom-color: #333;
 }
 
-.toggle-icon {
-    position: absolute;
-    right: 0;
-    cursor: pointer;
-    color: #aaa;
-    font-size: 1.1rem;
-}
-
+/* =========================================
+   FIXED: FORM OPTIONS & REMEMBER ME 
+   ========================================= */
 .form-options {
     display: flex;
     justify-content: space-between;
+    align-items: center; 
     font-size: 0.85rem;
     margin-bottom: 40px;
     color: #666;
+}
+
+.form-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.form-options input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
 }
 
 .form-options a {
@@ -122,6 +165,9 @@ h1 {
     color: #666;
 }
 
+/* =========================================
+   BUTTONS & INFO PANEL
+   ========================================= */
 .login-btn {
     width: 100%;
     padding: 18px;
@@ -192,11 +238,9 @@ h1 {
     }
 }
 
-.dashboard-body {
-    background-color: #fffaf5; 
-    display: block; 
-}
-
+/* =========================================
+   DASHBOARD & NAVBAR
+   ========================================= */
 .dashboard-fluid-container {
     width: 100%;
     padding: 0 5%; 
@@ -392,8 +436,11 @@ h1 {
     align-items: center; 
     gap: 8px; 
 }
-.mapping-layout 
-{ 
+
+/* =========================================
+   MAPPING TOOL LAYOUT
+   ========================================= */
+.mapping-layout { 
     display: flex; 
     gap: 25px; 
     height: 80vh; 
@@ -401,8 +448,8 @@ h1 {
     margin-bottom: 50px; 
     align-items: stretch; 
 }
-.mapping-toolbar 
-{ 
+
+.mapping-toolbar { 
     width: 300px; 
     background: #fff; 
     padding: 25px; 
@@ -412,16 +459,16 @@ h1 {
     flex-direction: column; 
     gap: 20px; 
 }
-.toolbar-title 
-{ 
+
+.toolbar-title { 
     font-size: 1.2rem; 
     color: #31211b; 
     border-bottom: 2px solid #f0f0f0; 
     padding-bottom: 10px; 
     font-weight: 700; 
 }
-.tool-group label 
-{ 
+
+.tool-group label { 
     display: block; 
     font-size: 0.75rem; 
     color: #888; 
@@ -434,30 +481,31 @@ h1 {
 .action-btn, 
 .status-select, 
 .text-input, 
-#grid-size-input 
-{ 
+#grid-size-input { 
     width: 100%; 
     padding: 12px 15px; 
     border: 1px solid #e0e0e0; 
     border-radius: 10px; 
     background: #fffaf5; 
     font-family: 'Poppins', sans-serif; 
-    font-size: 0.9rem; transition: all 0.3s; 
+    font-size: 0.9rem; 
+    transition: all 0.3s; 
 }
-.tool-btn 
-{ 
+
+.tool-btn { 
     cursor: pointer; 
     justify-content: center; 
     gap: 10px; 
     margin-bottom: 5px; 
 }
-.tool-btn.active 
-{ 
+
+.tool-btn.active { 
     background: #31211b; 
     color: #fff; 
-    border-color: #31211b; }
-.action-btn 
-{ 
+    border-color: #31211b; 
+}
+
+.action-btn { 
     background: #46342a; 
     color: white; 
     cursor: pointer; 
@@ -466,24 +514,24 @@ h1 {
     margin-top: 10px; 
     justify-content: center; 
     display: flex; 
-    align-items: center; }
-.action-btn i 
-{ 
+    align-items: center; 
+}
+
+.action-btn i { 
     margin-right: 8px; 
 }
-.action-btn.viewing-3d 
-{ 
+
+.action-btn.viewing-3d { 
     background: #2d6a4f; 
 }
-.clear-btn 
-{ 
+
+.clear-btn { 
     background: transparent; 
     color: #d63031; 
     border: 1px solid #d63031; 
 }
 
-.mapping-workspace 
-{ 
+.mapping-workspace { 
     flex: 1; 
     background: #fff; 
     border-radius: 20px; 
@@ -491,33 +539,36 @@ h1 {
     overflow: hidden; 
     position: relative; 
 }
-.workspace-panel 
-{ 
+
+.workspace-panel { 
     display: none; 
     width: 100%; 
     height: 100%; 
 }
-.workspace-panel.active 
-{ 
+
+.workspace-panel.active { 
     display: flex; 
     justify-content: center; 
     align-items: center; 
 }
-#mapCanvas 
-{ 
+
+#mapCanvas { 
     background: #fdfdfd; 
     cursor: crosshair; 
 }
-#three-container 
-{ 
+
+#three-container { 
     background: #121212; 
 }
-#three-container canvas 
-{ 
+
+#three-container canvas { 
     display: block; 
     outline: none; 
 }
 
+/* =========================================
+   MEDIA QUERIES (Mapping & Dashboard)
+   ========================================= */
 @media (max-width: 1024px) {
     .property-grid {
         grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
@@ -525,7 +576,6 @@ h1 {
 }
 
 @media (max-width: 768px) {
-    /* Navbar */
     .navbar {
         flex-direction: row;
         padding: 15px 0;
@@ -537,9 +587,9 @@ h1 {
         padding: 20px 0 50px 0;
         gap: 20px;
     }
-    .hero-subtext {
-        margin: 0 auto 30px auto;
-    }
+    
+    .hero-subtext { margin: 0 auto 30px auto; }
+    
     .hero-visual {
         justify-content: center;
         margin-top: 20px;
@@ -549,49 +599,38 @@ h1 {
         margin-top: 0; 
         padding-bottom: 20px;
     }
-    .filter-bar {
-        flex-direction: column;
-    }
-    .filter-btn {
-        padding: 15px;
-    }
+    
+    .filter-bar { flex-direction: column; }
+    .filter-btn { padding: 15px; }
 
     .property-grid {
         padding: 30px 0;
         gap: 25px;
     }
-    .property-card {
-        flex-direction: column;
-    }
-    .property-thumb {
-        width: 100%;
-        min-height: 220px;
-    }
-    .property-details {
-        width: 100%;
-        padding: 25px;
-    }
+    
+    .property-card { flex-direction: column; }
+    .property-thumb { width: 100%; min-height: 220px; }
+    .property-details { width: 100%; padding: 25px; }
 
     .mapping-layout {
         flex-direction: column;
         height: auto; 
     }
-    .mapping-toolbar {
-        width: 100%;
-    }
-    .mapping-workspace {
-        min-height: 500px;
-    }
+    
+    .mapping-toolbar { width: 100%; }
+    .mapping-workspace { min-height: 500px; }
 
     .workspace-panel.active {
         justify-content: flex-start;
         align-items: flex-start;
         overflow: auto;
     }
+    
     #mapCanvas {
         min-width: 800px;
         min-height: 600px;
     }
+    
     #three-container canvas {
         width: 100% !important;
         height: 100% !important;
@@ -599,30 +638,14 @@ h1 {
 }
 
 /* =========================================
-   1. CORE RESET & BASE
+   ADMIN PROFILE & SIDEBAR DASHBOARD
    ========================================= */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body, html {
-    width: 100%;
-    height: 100%;
-    font-family: 'Poppins', sans-serif;
-    background-color: #fffaf5;
-}
-
 .dashboard-container {
     display: flex;
     min-height: 100vh;
     width: 100%;
 }
 
-/* =========================================
-   2. SIDEBAR
-   ========================================= */
 .sidebar {
     width: 260px;
     background-color: #31211b;
@@ -648,14 +671,12 @@ body, html {
     gap: 12px;
     color: rgba(255, 255, 255, 0.7);
 }
+
 .sidebar nav li.active {
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
 }
 
-/* =========================================
-   3. HEADER & BELL ALIGNMENT
-   ========================================= */
 .content {
     flex: 1;
     padding: 30px 50px;
@@ -666,7 +687,7 @@ body, html {
 .main-header {
     display: flex;
     justify-content: flex-end;
-    align-items: center; /* Hinihila nito yung bell pababa para pantay sa pill */
+    align-items: center; 
     margin-bottom: 40px;
 }
 
@@ -704,9 +725,6 @@ body, html {
 .admin-info .admin-name { font-size: 0.85rem; font-weight: 700; color: #31211b; }
 .admin-info .admin-email { font-size: 0.7rem; color: #888; display: block; }
 
-/* =========================================
-   4. LAYOUT & CARDS
-   ========================================= */
 .profile-layout {
     display: grid;
     grid-template-columns: 340px 1fr;
@@ -732,14 +750,10 @@ body, html {
     margin-bottom: 20px;
 }
 
-/* Gap fix between Personal Info and Social Media */
 .social-media-card {
     margin-top: 25px;
 }
 
-/* =========================================
-   5. ADMIN ID PILL DESIGN (NEW)
-   ========================================= */
 .user-id-container {
     display: flex;
     align-items: center;
@@ -784,7 +798,7 @@ body, html {
 .copy-pill-btn:hover { background-color: #e5e5e5; }
 
 /* =========================================
-   6. FORMS & INPUTS
+   GLOBAL PROFILE INPUTS 
    ========================================= */
 .input-grid {
     display: grid;
@@ -794,15 +808,7 @@ body, html {
 
 .full-width { grid-column: span 2; }
 
-.input-group label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #555;
-}
-
-input {
+input:not([type="checkbox"], [type="radio"]) {
     width: 100%;
     padding: 14px 16px;
     background: #fffaf5;
@@ -811,7 +817,6 @@ input {
     outline: none;
 }
 
-.input-wrapper { position: relative; }
 .badge {
     position: absolute;
     right: 15px;
@@ -840,9 +845,6 @@ input {
 
 .phone-number { border: none !important; background: transparent !important; }
 
-/* =========================================
-   7. BUTTONS
-   ========================================= */
 .profile-actions {
     display: flex;
     gap: 15px;
