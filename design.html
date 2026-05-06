@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerriTech | Admin Mapping Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-wrapper dashboard-fluid-container">
+        <nav class="navbar">
+            <div class="nav-logo">Admin Mapping</div>
+            <div class="nav-icons">
+                <a href="homepage.html" class="nav-back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+            </div>
+        </nav>
+
+        <div class="mapping-layout">
+            <aside class="mapping-toolbar">
+                <h3 class="toolbar-title">Map Attributes</h3>
+                
+                <div class="tool-group">
+                    <label>Grid Unit Size</label>
+                    <div class="input-wrapper-inline">
+                        <input type="number" id="grid-size-input" value="40" min="20" max="100">
+                        
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <label>Elevation (Slope Height)</label>
+                    <input type="number" id="plot-elevation" value="0" step="0.5" class="text-input">
+                </div>
+
+                <div class="tool-group">
+                    <label>Land Type Selection</label>
+                    <select id="plot-attribute" class="status-select">
+                        <option value="land">🏞️ Land (Grass)</option>
+                        <option value="water">💧 Water (Blue)</option>
+                        <option value="road">🛣️ Road (Gray)</option>
+                        <option value="tree">🌳 Tree (Dark Green)</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <label>Action Mode</label>
+                    <button class="tool-btn active" id="btn-draw"><i class="fas fa-pen-square"></i> Draw Mode</button>
+                    <button class="tool-btn" id="btn-erase"><i class="fas fa-eraser"></i> Erase Mode</button>
+                </div>
+
+                <div class="tool-group">
+                    <label>Visualizer</label>
+                    <button class="action-btn" id="btn-toggle-3d"><i class="fas fa-cube"></i> Generate 3D View</button>
+                    <button class="action-btn clear-btn" id="btn-clear"><i class="fas fa-trash-alt"></i> Reset Map</button>
+                </div>
+            </aside>
+
+            <main class="mapping-workspace">
+                <div id="canvas-container" class="workspace-panel active">
+                    <canvas id="mapCanvas" width="800" height="600"></canvas>
+                </div>
+                <div id="three-container" class="workspace-panel"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

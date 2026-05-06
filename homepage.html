@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerriTech | Agent Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+    <style>
+        .location-search-wrapper {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 10px; 
+        }
+        #location-search {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        #location-search::placeholder { color: #aaa; }
+
+
+        #location-clear {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #bbb;
+            font-size: 13px;
+            padding: 0;
+            display: none;
+            line-height: 1;
+        }
+        #location-clear:hover { color: #555; }
+
+        #location-suggestions {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: -44px;
+            right: -12px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+            z-index: 9999;
+            max-height: 280px;
+            overflow-y: auto;
+            display: none;
+        }
+        #location-suggestions.open { display: block; }
+
+
+        .sug-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background 0.1s;
+        }
+        .sug-item:last-of-type { border-bottom: none; }
+        .sug-item:hover,
+        .sug-item.active { background: #f5f3ff; }
+
+
+        .sug-pin {
+            color: #7c3aed;
+            font-size: 13px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .sug-info { flex: 1; min-width: 0; }
+        .sug-main {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #111827;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sug-main mark {
+            background: none;
+            color: #7c3aed;
+            font-weight: 700;
+        }
+        .sug-sub {
+            font-size: 0.73rem;
+            color: #9ca3af;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sug-empty {
+            padding: 16px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.85rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        .sug-footer {
+            padding: 5px 14px;
+            text-align: right;
+            font-size: 0.7rem;
+            color: #c4b5fd;
+            border-top: 1px solid #f3f4f6;
+            font-style: italic;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-bar {
+            gap: 20px;
+        }
+
+
+        #lot-count {
+            display: block;
+            padding: 0.25rem 2rem 0;
+            font-size: 0.82rem;
+            color: #7c3aed;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="dashboard-wrapper">
+    <nav class="navbar">
+        <div class="nav-logo">TerriTech</div>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-user-circle"></i>
+        </div>
+    </nav>
+
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Welcome, Agent Ryle!</h1>
+            <p class="hero-subtext">
+                Manage property layouts, update lot details, and track the availability of land listings for 758 Real Estate Agency using the tools provided in the agent dashboard.
+            </p>
+            <button class="create-map-btn">Create a Map</button>
+        </div>
+        <div class="hero-visual">
+            <img src="plot.png" alt="3D Map View" class="map-illustration">
+        </div>
+    </header>
+
+
+    <section class="filter-container">
+        <div class="filter-bar">
+
+            <div class="filter-input" style="flex:1.4; position:static;">
+                <i class="fas fa-map-marker-alt" style="color:#7c3aed; flex-shrink:0;"></i>
+                <div class="location-search-wrapper">
+                    <input type="text"
+                           id="location-search"
+                           placeholder="Search location..."
+                           autocomplete="off" />
+                    <button id="location-clear" title="Clear">&#x2715;</button>
+                </div>
+                <div id="location-suggestions"></div>
+            </div>
+
+
+            <div class="filter-input">
+                <i class="fas fa-home"></i>
+                <select id="type-select">
+                    <option value="">Type</option>
+                    <option>Residential</option>
+                    <option>Farm</option>
+                    <option>Commercial</option>
+                </select>
+            </div>
+            <div class="filter-input">
+                <i class="fas fa-dollar-sign"></i>
+                <select id="price-select">
+                    <option value="">Price Range</option>
+                    <option value="low">Below ₱1M</option>
+                    <option value="mid">₱1M – ₱3M</option>
+                    <option value="high">Above ₱3M</option>
+                </select>
+            </div>
+            <button class="filter-btn">Filter</button>
+        </div>
+    </section>
+
+
+    <span id="lot-count"></span>
+
+
+    <!-- Property Cards -->
+    <main class="property-grid" id="property-grid">
+
+
+        <div class="property-card" data-city="Silang" data-province="Cavite">
+            <img src="lot.png" alt="Silang" class="property-thumb">
+            <div class="property-details">
+                <h3>Silang Resi-Farm Lot</h3>
+                <div class="stats"><i class="far fa-eye"></i> 28 views</div>
+                <p class="dimensions">200sqm | 500sqm | 200sqm</p>
+                <div class="status"><i class="fas fa-home"></i> Available Lots : 3</div>
+                <p class="location-tag">Silang, Cavite.</p>
+            </div>
+        </div>
+
+
+        <div class="property-card" data-city="San Pablo City" data-province="Laguna">
+            <img src="lot4.jpg" alt="Abril" class="property-thumb">
+            <div class="property-details">
+                <h3>Abril Residence</h3>
+                <div class="stats"><i class="far fa-eye"></i> 128 views</div>
+                <p class="dimensions">200sqm | 500sqm | 200sqm</p>
+                <div class="status"><i class="fas fa-home"></i> Available Lots : 3</div>
+                <p class="location-tag">San Pablo City, Laguna</p>
+            </div>
+        </div>
+
+
+        <div class="property-card sold" data-city="San Pablo City" data-province="Laguna">
+            <div class="sold-ribbon">SOLD</div>
+            <img src="lot2.jpg" alt="Abrils" class="property-thumb">
+            <div class="property-details">
+                <h3>Abrils Farm Lot</h3>
+                <div class="stats"><i class="far fa-eye"></i> 23 views</div>
+                <p class="dimensions">200sqm | 500sqm | 200sqm</p>
+                <div class="status"><i class="fas fa-home"></i> Available Lots : 3</div>
+                <p class="location-tag">San Pablo City, Laguna</p>
+            </div>
+        </div>
+
+
+        <div class="property-card" data-city="San Pablo City" data-province="Laguna">
+            <img src="lot3.jpg" alt="Laguna" class="property-thumb">
+            <div class="property-details">
+                <h3>Laguna Resi-Farm Lot</h3>
+                <div class="stats"><i class="far fa-eye"></i> 328 views</div>
+                <p class="dimensions">200sqm | 500sqm | 200sqm</p>
+                <div class="status"><i class="fas fa-home"></i> Available Lots : 3</div>
+                <p class="location-tag">San Pablo City, Laguna</p>
+            </div>
+        </div>
+
+
+    </main>
+
+    <div id="no-results" style="display:none; text-align:center; padding:3rem 1rem;">
+        <i class="fas fa-map-marker-alt" style="font-size:2rem; color:#d1d5db; display:block; margin-bottom:0.75rem;"></i>
+        <p style="color:#6b7280; font-weight:600; font-family:'Poppins',sans-serif;">No lots found in this location.</p>
+        <button onclick="resetLocationFilter()"
+                style="margin-top:0.5rem; background:none; border:none; color:#7c3aed;
+                       font-weight:600; cursor:pointer; text-decoration:underline;
+                       font-family:'Poppins',sans-serif;">
+            Show all locations
+        </button>
+    </div>
+
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerriTech Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="layout-wrapper">
+        
+        <section class="form-panel">
+            <div class="logo">TerriTech</div>
+            
+            <div class="form-container">
+                <h1>Sign up</h1>
+                <p class="register-text">
+                    If you already have an account register <br>
+                    You can <a href="login.html">Login here !</a>
+                </p>
+
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" placeholder="Enter your email address" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>ID</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" placeholder="Enter your Employee Id" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" class="pass-field" placeholder="Enter your Password" required>
+                            <i class="fa-regular fa-eye-slash toggle-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" class="pass-field" placeholder="Confirm your Password" required>
+                            <i class="fa-regular fa-eye-slash toggle-icon"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Register</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="info-panel">
+            <div class="dark-card">
+                <img src="icon.png" alt="3D Workspace Illustration" class="hero-img">
+                <h2>Sign up to Territech</h2>
+                <p>
+                    TerriTech accounts are issued only to authorized employees of 758 Real Estate Agency. 
+                    Unauthorized access or account creation is strictly prohibited.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

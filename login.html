@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerriTech Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="layout-wrapper">
+        
+        <section class="form-panel">
+            <div class="logo">TerriTech</div>
+            
+            <div class="form-container">
+                <h1>Sign in</h1>
+                <p class="register-text">
+                    If you don't have an account register <br>
+                    You can <a href="register.html">Register here !</a>
+                </p>
+
+                <form id="loginForm" action="dashboard.html" method="POST">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+                            <i class="fa-regular fa-eye-slash" id="togglePass" style="cursor: pointer;"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label><input type="checkbox" name="remember"> Remember me</label>
+                        <a href="forgot-password.html">Forgot Password ?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="info-panel">
+            <div class="dark-card">
+                <img src="icon.png" alt="3D Workspace Illustration" class="hero-img">
+                <h2>Sign in to Territech</h2>
+                <p>
+                    TerriTech is the official property management platform for 758 Real Estate Agency. 
+                    Authorized agents can create property layouts using a 2D grid builder, 
+                    convert them into 3D property views, and manage lot information including size, location, and availability.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

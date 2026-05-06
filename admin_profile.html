@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerriTech | Admin Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">TerriTech</div>
+            <nav>
+                <ul>
+                    <li><i class="fa-solid fa-house"></i> Home</li>
+                    <li class="active"><i class="fa-solid fa-user-group"></i> Users</li>
+               
+                    <li><i class="fa-solid fa-gear"></i> Settings</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header>
+                <div class="header-spacer"></div>
+                <div class="admin-top-profile">
+                    <i class="fa-regular fa-bell"></i>
+                    <div class="admin-info">
+                        <span class="admin-name">Agent Ryle</span>
+                        <span class="admin-email">ryle@territech.com</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="profile-layout">
+                <div class="profile-left">
+                    <div class="user-card-main">
+                        <!-- FIXED: Removed absolute path and closed the tag properly -->
+                        <img src="boy.png" alt="Profile Picture" class="avatar">
+                        <h3>Ryle Ibanez</h3>
+                        <p class="email-sub">ryle@territech.com</p>
+                        <div class="user-id-box">
+                            <span>ID: user_2026_ryle</span>
+                            <button id="copyBtn"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-right">
+                    <div class="info-card">
+                        <h4>Personal Information</h4>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label>First Name</label>
+                                <input type="text" value="Ryle" readonly>
+                            </div>
+                            <div class="input-group">
+                                <label>Last Name</label>
+                                <input type="text" value="Agent" readonly>
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Email Address</label>
+                                <div class="input-wrapper">
+                                    <input type="text" value="ryle@territech.com" readonly>
+                                    <span class="badge">Verified</span>
+                                </div>
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Phone Number</label>
+                                <input type="text" value="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Social Media Account</h4>
+                        <div class="input-group full-width">
+                            <label>Facebook</label>
+                            <input type="text" value="https://facebook.com/ryle.territech">
+                        </div>
+                        
+                        <div class="profile-actions">
+                            <button class="add-social-btn">+ Add Social Media</button>
+                            <button class="save-profile-btn">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
